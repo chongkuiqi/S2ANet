@@ -7,9 +7,13 @@ import os
 def make_cuda_ext(name, module, sources):
     define_macros = []
     define_macros += [("WITH_CUDA", None)]
+    include_dirs = []
+    if module == 'models.orn':
+        include_dirs = [os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models', 'orn', 'src', 'cuda')]
     return CUDAExtension(
         name='{}.{}'.format(module, name),
         sources=[os.path.join(*module.split('.'), p) for p in sources],
+        include_dirs=include_dirs,
         define_macros=define_macros,
         extra_compile_args={
             'cxx': [],
